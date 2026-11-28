@@ -277,40 +277,37 @@ song.id ||
 // ===================================
 
 function songURL(song) {
-const possibleURL =
-song.audioUrl ||
-song.audio ||
-song.url ||
-song.link ||
-song.downloadUrl ||
-song.urlDownload ||
-song.visualizacao ||
-"";
 
-const url = String(possibleURL).trim();
+function songURL(song) {
+  const possibleURL =
+    song.audioUrl ||
+    song.audio ||
+    song.url ||
+    song.link ||
+    song.downloadUrl ||
+    song.urlDownload ||
+    song.visualizacao ||
+    "";
 
-if (url && /^https?:\/\//i.test(url)) {
-const match = url.match(
-/\/d\/([a-zA-Z0-9_-]+)|[?&]id=([a-zA-Z0-9_-]+)/
-);
+  const url = String(possibleURL).trim();
 
-if (!match) return url;
+  if (!url) return "";
 
-const id = match[1] || match[2];
+  if (!/^https?:\/\//i.test(url)) return "";
 
-return "https://drive.google.com/uc?export=download&id=" +
-encodeURIComponent(id);
+  const match = url.match(
+    /\/file\/d\/([a-zA-Z0-9_-]+)|\/d\/([a-zA-Z0-9_-]+)|[?&]id=([a-zA-Z0-9_-]+)/
+  );
+
+  if (!match) return url;
+
+  const id = match[1] || match[2] || match[3];
+
+  return "https://drive.google.com/uc?export=download&id=" +
+    encodeURIComponent(id);
 }
 
-const id = driveId(song);
 
-if (id) {
-return "https://drive.google.com/uc?export=download&id=" +
-encodeURIComponent(id);
-}
-
-return "";
-}
 
 function downloadURL(song) {
 return songURL(song);
