@@ -8,198 +8,196 @@
 <title>Novidades dos Beats | DJ Vince</title>
 
 <style>
-:root{
- --green:#1ed760;
- --bg:#080b09;
- --card:#141a16;
- --muted:#a7b5aa;
+:root {
+  --green:#1ed760;
+  --bg:#080b09;
+  --card:#141a16;
+  --muted:#a7b5aa;
 }
-*{box-sizing:border-box}
-body{
- margin:0;
- background:var(--bg);
- color:white;
- font-family:Arial,sans-serif;
- padding-bottom:165px;
+* {box-sizing:border-box}
+body {
+  margin:0;
+  background:var(--bg);
+  color:white;
+  font-family:Arial,sans-serif;
+  padding-bottom:175px;
 }
-header{
- padding:25px 18px;
- background:linear-gradient(135deg,#174c2c,#07150d,#000);
+header {
+  padding:25px 18px;
+  background:linear-gradient(135deg,#174c2c,#07150d,#000);
 }
-.logo{font-size:22px;font-weight:bold}
-.logo span{color:var(--green)}
-header p{color:#c5d5ca;font-size:13px}
+.logo {font-size:22px;font-weight:bold}
+.logo span {color:var(--green)}
+header p {color:#c5d5ca;font-size:13px}
 
-.hero{padding:24px 17px}
-.hero h1{font-size:29px;margin:8px 0}
-.hero h1 span{color:var(--green)}
-.hero p{color:var(--muted);font-size:14px}
+.hero {padding:24px 17px}
+.hero h1 {font-size:29px;margin:8px 0}
+.hero h1 span {color:var(--green)}
+.hero p {color:var(--muted);font-size:14px}
 
-.search{
- width:100%;
- padding:15px;
- border-radius:13px;
- background:#141a16;
- border:1px solid #29352d;
- color:white;
- font-size:15px;
- outline:none;
+.search {
+  width:100%;
+  padding:15px;
+  border-radius:13px;
+  background:#141a16;
+  border:1px solid #29352d;
+  color:white;
+  font-size:15px;
+  outline:none;
 }
-.filters{
- display:flex;
- gap:9px;
- overflow-x:auto;
- padding:12px 17px;
+.filters {
+  display:flex;
+  gap:9px;
+  overflow-x:auto;
+  padding:12px 17px;
 }
-.filters button{
- border:0;
- border-radius:25px;
- padding:11px 17px;
- background:#202820;
- color:white;
- white-space:nowrap;
+.filters button {
+  border:0;
+  border-radius:25px;
+  padding:11px 17px;
+  background:#202820;
+  color:white;
+  white-space:nowrap;
 }
-.filters button.active{
- background:var(--green);
- color:#071009;
- font-weight:bold;
+.filters button.active {
+  background:var(--green);
+  color:#071009;
+  font-weight:bold;
 }
-.section-title{padding:5px 17px;font-size:19px}
-#status{padding:10px 17px;color:var(--muted);font-size:13px}
-#songList{padding:0 12px}
+.section-title {padding:5px 17px;font-size:19px}
+#status {padding:10px 17px;color:var(--muted);font-size:13px}
+#songList {padding:0 12px}
 
-.song{
- display:flex;
- align-items:center;
- gap:8px;
- background:var(--card);
- padding:10px;
- margin:9px 0;
- border-radius:14px;
- border:1px solid #202a22;
- min-width:0;
+.song {
+  display:flex;
+  align-items:center;
+  gap:8px;
+  background:var(--card);
+  padding:10px;
+  margin:9px 0;
+  border-radius:14px;
+  border:1px solid #202a22;
+  min-width:0;
 }
-.cover{
- width:52px;
- height:52px;
- flex-shrink:0;
- border-radius:10px;
- object-fit:cover;
- background:linear-gradient(135deg,#164d2c,#07150d);
- display:flex;
- align-items:center;
- justify-content:center;
- font-size:23px;
- overflow:hidden;
+.cover {
+  width:52px;
+  height:52px;
+  flex-shrink:0;
+  border-radius:10px;
+  background:linear-gradient(135deg,#164d2c,#07150d);
+  display:flex;
+  align-items:center;
+  justify-content:center;
+  font-size:23px;
+  overflow:hidden;
 }
-.song-info{flex:1;min-width:0}
-.song-info strong{
- display:block;
- font-size:13px;
- overflow:hidden;
- text-overflow:ellipsis;
- white-space:nowrap;
+.cover img {width:100%;height:100%;object-fit:cover}
+.song-info {flex:1;min-width:0}
+.song-info strong {
+  display:block;
+  font-size:13px;
+  overflow:hidden;
+  text-overflow:ellipsis;
+  white-space:nowrap;
 }
-.song-info small{color:var(--muted);font-size:11px}
-.song-stats{
- display:flex;
- gap:8px;
- margin-top:6px;
- color:var(--muted);
- font-size:10px;
+.song-info small {color:var(--muted);font-size:11px}
+.song-stats {
+  display:flex;
+  gap:8px;
+  margin-top:6px;
+  color:var(--muted);
+  font-size:10px;
 }
-.song button{
- border:0;
- background:none;
- color:white;
- font-size:18px;
- padding:5px;
+.song button,.song a {
+  border:0;
+  background:none;
+  color:white;
+  font-size:17px;
+  padding:5px;
+  text-decoration:none;
+  cursor:pointer;
+  flex-shrink:0;
 }
-.song .play{color:var(--green)}
-.song .fav{color:var(--green)}
-.song .like{color:#ff6b87}
-.song .share{color:#64b5ff}
-.download{
- color:var(--green);
- text-decoration:none;
- font-size:19px;
- padding:5px;
+.play {color:var(--green)!important}
+.like {color:#ff6b87!important}
+.fav {color:var(--green)!important}
+.share {color:#64b5ff!important}
+.download {color:var(--green)!important}
+
+.empty {
+  text-align:center;
+  color:var(--muted);
+  padding:30px 10px;
 }
-.empty{
- text-align:center;
- color:var(--muted);
- padding:30px 10px;
+.player {
+  position:fixed;
+  bottom:0;
+  left:0;
+  right:0;
+  background:#111812;
+  border-top:1px solid #29372c;
+  padding:12px 14px 17px;
+  z-index:10;
 }
-.player{
- position:fixed;
- bottom:0;
- left:0;
- right:0;
- background:#111812;
- border-top:1px solid #29372c;
- padding:12px 14px 17px;
- z-index:10;
+.now {display:flex;align-items:center;gap:10px}
+.now .cover {width:49px;height:49px}
+.now-info {flex:1;min-width:0}
+.now-info strong {
+  display:block;
+  font-size:13px;
+  white-space:nowrap;
+  overflow:hidden;
+  text-overflow:ellipsis;
 }
-.now{display:flex;align-items:center;gap:10px}
-.now .cover{width:49px;height:49px}
-.now-info{flex:1;min-width:0}
-.now-info strong{
- display:block;
- font-size:13px;
- white-space:nowrap;
- overflow:hidden;
- text-overflow:ellipsis;
+.now-info small {color:var(--muted);font-size:11px}
+.controls {display:flex;align-items:center;gap:8px}
+.controls button {
+  background:none;
+  border:0;
+  color:white;
+  font-size:20px;
 }
-.now-info small{color:var(--muted);font-size:11px}
-.controls{display:flex;align-items:center;gap:8px}
-.controls button{
- background:none;
- border:0;
- color:white;
- font-size:20px;
+.controls .main {
+  background:var(--green);
+  color:#071009;
+  width:42px;
+  height:42px;
+  border-radius:50%;
 }
-.controls .main{
- background:var(--green);
- color:#071009;
- width:42px;
- height:42px;
- border-radius:50%;
- font-size:19px;
+.progress-area {
+  display:flex;
+  align-items:center;
+  gap:8px;
+  margin-top:10px;
+  font-size:10px;
+  color:var(--muted);
 }
-.progress-area{
- display:flex;
- align-items:center;
- gap:8px;
- margin-top:10px;
- font-size:10px;
- color:var(--muted);
+input[type=range] {
+  accent-color:var(--green);
+  flex:1;
+  min-width:0;
 }
-input[type=range]{
- accent-color:var(--green);
- flex:1;
- min-width:0;
+.volume {
+  display:flex;
+  align-items:center;
+  gap:8px;
+  margin-top:5px;
+  font-size:13px;
+  color:var(--muted);
 }
-.volume{
- display:flex;
- align-items:center;
- gap:8px;
- margin-top:5px;
- font-size:13px;
- color:var(--muted);
+.volume input {max-width:100px}
+footer {
+  padding:25px 15px;
+  text-align:center;
+  color:var(--muted);
+  font-size:12px;
 }
-.volume input{max-width:100px}
-footer{
- padding:25px 15px;
- text-align:center;
- color:var(--muted);
- font-size:12px;
-}
-button{cursor:pointer}
-@media(max-width:370px){
- .song{gap:5px;padding:8px}
- .cover{width:44px;height:44px}
- .song button{padding:3px;font-size:16px}
- .song-stats{gap:5px;font-size:9px}
+button {cursor:pointer}
+@media(max-width:370px) {
+  .song {gap:5px;padding:8px}
+  .cover {width:44px;height:44px}
+  .song button,.song a {padding:3px;font-size:15px}
+  .song-stats {gap:5px;font-size:9px}
 }
 </style>
 </head>
@@ -207,58 +205,59 @@ button{cursor:pointer}
 <body>
 
 <header>
- <div class="logo">NOV<span>IDADES</span> DOS BEATS</div>
- <p>DJ Vince · Música moçambicana 🇲🇿</p>
+  <div class="logo">NOV<span>IDADES</span> DOS BEATS</div>
+  <p>DJ Vince · Música moçambicana 🇲🇿</p>
 </header>
 
 <section class="hero">
- <p>🇲🇿 MÚSICA MOÇAMBICANA</p>
- <h1>O teu som.<br><span>A tua vibe.</span></h1>
- <p>Descobre, ouve e descarrega as tuas músicas favoritas.</p>
- <input class="search" id="search" type="search"
- placeholder="Pesquisar música ou artista...">
+  <p>🇲🇿 MÚSICA MOÇAMBICANA</p>
+  <h1>O teu som.<br><span>A tua vibe.</span></h1>
+  <p>Descobre, ouve e descarrega as tuas músicas favoritas.</p>
+  <input class="search" id="search" type="search"
+    placeholder="Pesquisar música ou artista...">
 </section>
 
 <div class="filters">
- <button class="active" data-filter="Todas">Todas</button>
- <button data-filter="Músicas">Músicas</button>
- <button data-filter="Beats">Beats</button>
- <button data-filter="Favoritos">♥ Favoritos</button>
+  <button class="active" data-filter="Todas">Todas</button>
+  <button data-filter="Músicas">Músicas</button>
+  <button data-filter="Beats">Beats</button>
+  <button data-filter="Favoritos">♥ Favoritos</button>
 </div>
 
 <h2 class="section-title">🎵 Biblioteca musical</h2>
-<div id="status">A preparar músicas...</div>
+<div id="status">A carregar músicas...</div>
 <div id="songList"></div>
 
 <footer>
- Novidades dos Beats · DJ Vince<br>
- Música, talento e criatividade moçambicana 🇲🇿
+  Novidades dos Beats · DJ Vince<br>
+  Música, talento e criatividade moçambicana 🇲🇿
 </footer>
 
 <div class="player">
- <div class="now">
-  <div class="cover" id="playerCover">🎵</div>
-  <div class="now-info">
-   <strong id="currentName">Escolhe uma música</strong>
-   <small id="currentArtist">DJ Vince</small>
+  <div class="now">
+    <div class="cover" id="playerCover">🎵</div>
+    <div class="now-info">
+      <strong id="currentName">Escolhe uma música</strong>
+      <small id="currentArtist">DJ Vince</small>
+    </div>
+    <div class="controls">
+      <button id="prev">⏮</button>
+      <button class="main" id="play">▶</button>
+      <button id="next">⏭</button>
+    </div>
   </div>
-  <div class="controls">
-   <button id="prev" aria-label="Anterior">⏮</button>
-   <button class="main" id="play" aria-label="Reproduzir">▶</button>
-   <button id="next" aria-label="Seguinte">⏭</button>
+
+  <div class="progress-area">
+    <span id="currentTime">0:00</span>
+    <input type="range" id="progress" min="0" max="100" value="0">
+    <span id="duration">0:00</span>
   </div>
- </div>
 
- <div class="progress-area">
-  <span id="currentTime">0:00</span>
-  <input type="range" id="progress" min="0" max="100" value="0">
-  <span id="duration">0:00</span>
- </div>
-
- <div class="volume">
-  <span>🔊</span>
-  <input type="range" id="volume" min="0" max="1" step="0.05" value="0.85">
- </div>
+  <div class="volume">
+    <span>🔊</span>
+    <input type="range" id="volume"
+      min="0" max="1" step="0.05" value="0.85">
+  </div>
 </div>
 
 <audio id="audioPlayer" preload="metadata"></audio>
@@ -266,7 +265,10 @@ button{cursor:pointer}
 <script>
 "use strict";
 
-// API ATUAL DO DJ VINCE
+// ====================================
+// CONFIGURAÇÃO
+// ====================================
+
 const API_URL =
 "https://script.google.com/macros/s/AKfycbwZ2uc_b63vmeKtkSYttgV0Dib_RvzsijPSKtMZrt6AKJZKJXJKeywZ1SJ5Uxu3aDQ/exec";
 
@@ -280,187 +282,604 @@ const playButton = $("play");
 let songs = [];
 let currentIndex = -1;
 let activeFilter = "Todas";
+
 let favorites = readArray("djVinceFavorites");
 let likedSongs = readArray("djVinceLikedSongs");
+
 let countedPlays = new Set();
 
-function readArray(key){
- try{
-  const value = JSON.parse(localStorage.getItem(key) || "[]");
-  return Array.isArray(value) ? value.map(String) : [];
- }catch(e){
-  return [];
- }
+function readArray(key) {
+  try {
+    const value = JSON.parse(localStorage.getItem(key) || "[]");
+    return Array.isArray(value) ? value.map(String) : [];
+  } catch(e) {
+    return [];
+  }
 }
 
-function saveArray(key,value){
- try{
+function saveArray(key,value) {
   localStorage.setItem(key,JSON.stringify(value));
- }catch(e){}
 }
 
-function songName(song){
- return String(song.nome || song.name || song.title || "Música sem título").trim();
+function songName(song) {
+  return String(song.nome || song.name || song.title ||
+    "Música sem título").trim();
 }
 
-function songArtist(song){
- return String(song.artista || song.artist || song.autor || "DJ Vince");
+function songArtist(song) {
+  return String(song.artista || song.artist || "DJ Vince").trim();
 }
 
-function songType(song){
- return String(song.tipoMusica || song.categoria || song.tipo || "Música").toLowerCase();
+function songType(song) {
+  return String(song.tipoMusica || song.categoria ||
+    song.tipo || "Música").toLowerCase();
 }
 
-function driveId(song){
- const raw = song.audioUrl || song.audio || song.url || "";
- const match = String(raw).match(
-  /\/file\/d\/([a-zA-Z0-9_-]+)|\/d\/([a-zA-Z0-9_-]+)|[?&]id=([a-zA-Z0-9_-]+)/
- );
- return (match && (match[1] || match[2] || match[3])) ||
- String(song.fileId || song.id || "");
+function driveId(song) {
+  const raw = String(song.audioUrl || song.audio || song.url || "");
+
+  const match = raw.match(
+    /\/file\/d\/([a-zA-Z0-9_-]+)|\/d\/([a-zA-Z0-9_-]+)|[?&]id=([a-zA-Z0-9_-]+)/
+  );
+
+  return (match && (match[1] || match[2] || match[3])) ||
+    String(song.fileId || song.id || "");
 }
 
-function songKey(song){
- return driveId(song) || songName(song) + "|" + songArtist(song);
+function songKey(song) {
+  return driveId(song) || songName(song) + "|" + songArtist(song);
 }
 
-function songURL(song){
- const id = driveId(song);
- if(!id) return "";
- return "https://drive.google.com/uc?export=download&id=" + encodeURIComponent(id);
+// ENDEREÇOS DO GOOGLE DRIVE
+function songURL(song) {
+  const id = driveId(song);
+  if(!id) return "";
+
+  return "https://drive.google.com/uc?export=download&id=" +
+    encodeURIComponent(id);
 }
 
-function coverURL(song){
- const raw = song.capa || song.cover || song.imagem || song.image || "";
- if(!raw) return "";
+function downloadURL(song) {
+  const id = driveId(song);
+  if(!id) return "#";
 
- const value = String(raw).trim();
- const match = value.match(
-  /\/file\/d\/([a-zA-Z0-9_-]+)|\/d\/([a-zA-Z0-9_-]+)|[?&]id=([a-zA-Z0-9_-]+)/
- );
-
- if(match){
-  const id = match[1] || match[2] || match[3];
-  return "https://drive.google.com/thumbnail?id=" +
-  encodeURIComponent(id) + "&sz=w500";
- }
-
- return value;
+  return "https://drive.google.com/uc?export=download&id=" +
+    encodeURIComponent(id);
 }
 
-function makeCover(song){
- const div = document.createElement("div");
- div.className = "cover";
+// CAPAS
+function coverURL(song) {
+  const raw = song.capa || song.cover ||
+    song.imagem || song.image || "";
 
- const url = coverURL(song);
+  if(!raw) return "";
 
- if(!url){
-  div.textContent = "🎵";
+  const value = String(raw).trim();
+
+  const match = value.match(
+    /\/file\/d\/([a-zA-Z0-9_-]+)|\/d\/([a-zA-Z0-9_-]+)|[?&]id=([a-zA-Z0-9_-]+)/
+  );
+
+  if(match) {
+    const id = match[1] || match[2] || match[3];
+    return "https://drive.google.com/thumbnail?id=" +
+      encodeURIComponent(id) + "&sz=w500";
+  }
+
+  return value;
+}
+
+function makeCover(song) {
+  const div = document.createElement("div");
+  div.className = "cover";
+
+  const url = coverURL(song);
+
+  if(!url) {
+    div.textContent = "🎵";
+    return div;
+  }
+
+  const img = document.createElement("img");
+  img.src = url;
+  img.alt = songName(song);
+
+  img.onerror = () => {
+    img.remove();
+    div.textContent = "🎵";
+  };
+
+  div.appendChild(img);
   return div;
- }
-
- const img = document.createElement("img");
- img.src = url;
- img.alt = "Capa de " + songName(song);
- img.style.cssText = "width:100%;height:100%;object-fit:cover";
-
- img.onerror = () => {
-  img.remove();
-  div.textContent = "🎵";
- };
-
- div.appendChild(img);
- return div;
 }
 
-function formatTime(seconds){
- if(!Number.isFinite(seconds) || seconds < 0) return "0:00";
- return Math.floor(seconds / 60) + ":" +
- String(Math.floor(seconds % 60)).padStart(2,"0");
+function countValue(value) {
+  const n = Number(value);
+  return Number.isFinite(n) && n >= 0 ? n : 0;
 }
 
-function countValue(value){
- const number = Number(value);
- return Number.isFinite(number) && number >= 0 ? number : 0;
+function formatTime(seconds) {
+  if(!Number.isFinite(seconds) || seconds < 0) return "0:00";
+
+  return Math.floor(seconds / 60) + ":" +
+    String(Math.floor(seconds % 60)).padStart(2,"0");
 }
 
-// ATUALIZAÇÃO DOS CONTADORES
-function updateSongCount(song,field,amount){
- const current = songs.find(item => songKey(item) === songKey(song));
- if(!current) return;
+// ====================================
+// ESTATÍSTICAS
+// ====================================
 
- current[field] = Math.max(
-  0,
-  countValue(current[field]) + amount
- );
-
- renderSongs();
-}
-
-// ENVIO DOS GOSTOS E VISUALIZAÇÕES AO SCRIPT
-function sendCounter(action,song,amount){
- try{
-  fetch(API_URL,{
-   method:"POST",
-   mode:"no-cors",
-   headers:{
-    "Content-Type":"text/plain;charset=utf-8"
-   },
-   body:JSON.stringify({
+function sendCounter(action,song,amount) {
+  const body = {
     action:action,
     id:songKey(song),
     fileId:driveId(song),
     nome:songName(song),
     amount:amount
-   })
-  }).catch(error => console.warn(error));
- }catch(error){
-  console.warn(error);
- }
+  };
+
+  try {
+    fetch(API_URL,{
+      method:"POST",
+      mode:"no-cors",
+      headers:{
+        "Content-Type":"text/plain;charset=utf-8"
+      },
+      body:JSON.stringify(body)
+    }).catch(error => console.warn("Estatística:",error));
+  } catch(error) {
+    console.warn(error);
+  }
 }
 
+function updateSongCount(song,field,amount) {
+  const current = songs.find(
+    item => songKey(item) === songKey(song)
+  );
+
+  if(!current) return;
+
+  current[field] = Math.max(
+    0,
+    countValue(current[field]) + amount
+  );
+
+  renderSongs();
+}
+
+// ====================================
 // FAVORITOS
-function toggleFavorite(song){
- const key = songKey(song);
+// ====================================
 
- favorites = favorites.includes(key)
-  ? favorites.filter(item => item !== key)
-  : [...favorites,key];
+function toggleFavorite(song) {
+  const key = songKey(song);
 
- saveArray("djVinceFavorites",favorites);
- renderSongs();
+  favorites = favorites.includes(key)
+    ? favorites.filter(item => item !== key)
+    : [...favorites,key];
+
+  saveArray("djVinceFavorites",favorites);
+  renderSongs();
 }
 
-// GOSTOS
-function toggleLike(song){
- const key = songKey(song);
- const alreadyLiked = likedSongs.includes(key);
+// ====================================
+// LIKES
+// ====================================
 
- likedSongs = alreadyLiked
-  ? likedSongs.filter(item => item !== key)
-  : [...likedSongs,key];
+function toggleLike(song) {
+  const key = songKey(song);
+  const alreadyLiked = likedSongs.includes(key);
 
- saveArray("djVinceLikedSongs",likedSongs);
+  likedSongs = alreadyLiked
+    ? likedSongs.filter(item => item !== key)
+    : [...likedSongs,key];
 
- const amount = alreadyLiked ? -1 : 1;
+  saveArray("djVinceLikedSongs",likedSongs);
 
- updateSongCount(song,"likes",amount);
- sendCounter("like",song,amount);
+  const amount = alreadyLiked ? -1 : 1;
+
+  updateSongCount(song,"likes",amount);
+  sendCounter("like",song,amount);
 }
 
-// PARTILHAR UMA MÚSICA INDIVIDUALMENTE
-async function shareSong(song){
+// ====================================
+// PARTILHAR
+// ====================================
 
- const pageURL = new URL(window.location.href);
- pageURL.search = "";
- pageURL.hash = "";
- pageURL.searchParams.set("song",driveId(song));
+async function shareSong(song) {
+  const pageURL = new URL(window.location.href);
 
- const shareURL = pageURL.toString();
+  pageURL.search = "";
+  pageURL.hash = "";
+  pageURL.searchParams.set("song",driveId(song));
 
- const shareText =
- "🎵 Ouve esta música de " + songArtist(song) +
- ": " + songName(song) +
+  const shareURL = pageURL.toString();
+
+  const shareText =
+    "🎵 " + songName(song) + " - " + songArtist(song) +
+    "\nOuve no Novidades dos Beats 🇲🇿";
+
+  if(navigator.share) {
+    try {
+      await navigator.share({
+        title:songName(song),
+        text:shareText,
+        url:shareURL
+      });
+      return;
+    } catch(error) {
+      if(error.name === "AbortError") return;
+    }
+  }
+
+  try {
+    await navigator.clipboard.writeText(shareURL);
+    alert("Link copiado!");
+  } catch(error) {
+    window.open(
+      "https://wa.me/?text=" +
+      encodeURIComponent(shareText + "\n" + shareURL),
+      "_blank"
+    );
+  }
+}
+
+// ====================================
+// BIBLIOTECA
+// ====================================
+
+function renderSongs() {
+  const search = $("search").value.toLowerCase().trim();
+
+  const filtered = songs.filter(song => {
+    const matchesSearch =
+      songName(song).toLowerCase().includes(search) ||
+      songArtist(song).toLowerCase().includes(search);
+
+    const type = songType(song);
+
+    const matchesType =
+      activeFilter === "Todas" ||
+      activeFilter === "Favoritos" ||
+      (activeFilter === "Beats"
+        ? type.includes("beat")
+        : !type.includes("beat"));
+
+    const matchesFavorite =
+      activeFilter !== "Favoritos" ||
+      favorites.includes(songKey(song));
+
+    return matchesSearch && matchesType && matchesFavorite;
+  });
+
+  songList.innerHTML = "";
+
+  if(!filtered.length) {
+    const empty = document.createElement("div");
+    empty.className = "empty";
+    empty.textContent = "Nenhuma música encontrada.";
+    songList.appendChild(empty);
+
+    statusBox.textContent = "Nenhum resultado.";
+    return;
+  }
+
+  filtered.forEach(song => {
+    const index = songs.indexOf(song);
+
+    const item = document.createElement("div");
+    item.className = "song";
+
+    const info = document.createElement("div");
+    info.className = "song-info";
+
+    const title = document.createElement("strong");
+    title.textContent = songName(song);
+
+    const artist = document.createElement("small");
+    artist.textContent = songArtist(song);
+
+    const stats = document.createElement("div");
+    stats.className = "song-stats";
+
+    const views = document.createElement("span");
+    views.textContent = "👁 " +
+      countValue(song.views).toLocaleString("pt-PT");
+
+    const likes = document.createElement("span");
+    likes.textContent = "♥ " +
+      countValue(song.likes).toLocaleString("pt-PT");
+
+    stats.append(views,likes);
+    info.append(title,artist,stats);
+
+    const play = document.createElement("button");
+    play.className = "play";
+    play.textContent = "▶";
+    play.title = "Reproduzir";
+    play.onclick = () => playSong(index);
+
+    const like = document.createElement("button");
+    like.className = "like";
+    like.textContent = likedSongs.includes(songKey(song)) ? "♥" : "♡";
+    like.title = "Gostar";
+    like.onclick = () => toggleLike(song);
+
+    const fav = document.createElement("button");
+    fav.className = "fav";
+    fav.textContent = favorites.includes(songKey(song)) ? "★" : "☆";
+    fav.title = "Favoritos";
+    fav.onclick = () => toggleFavorite(song);
+
+    const share = document.createElement("button");
+    share.className = "share";
+    share.textContent = "↗";
+    share.title = "Partilhar";
+    share.onclick = () => shareSong(song);
+
+    // BOTÃO DE DOWNLOAD
+    const download = document.createElement("a");
+    download.className = "download";
+    download.textContent = "⬇";
+    download.title = "Descarregar música";
+    download.href = downloadURL(song);
+    download.target = "_blank";
+    download.rel = "noopener";
+
+    item.append(
+      makeCover(song),
+      info,
+      play,
+      like,
+      fav,
+      share,
+      download
+    );
+
+    songList.appendChild(item);
+  });
+
+  statusBox.textContent =
+    filtered.length + " música(s) encontrada(s).";
+}
+
+// ====================================
+// REPRODUÇÃO
+// ====================================
+
+async function playSong(index) {
+  if(index < 0 || index >= songs.length) return;
+
+  const song = songs[index];
+  const url = songURL(song);
+
+  if(!url) {
+    statusBox.textContent = "Endereço de áudio inválido.";
+    return;
+  }
+
+  if(currentIndex !== index) {
+    audio.pause();
+    audio.src = url;
+    audio.load();
+  }
+
+  currentIndex = index;
+
+  $("currentName").textContent = songName(song);
+  $("currentArtist").textContent = songArtist(song);
+
+  $("playerCover").replaceChildren(
+    ...makeCover(song).childNodes
+  );
+
+  playButton.textContent = "⏳";
+  statusBox.textContent = "A abrir " + songName(song) + "...";
+
+  try {
+    await audio.play();
+
+    statusBox.textContent = "A reproduzir: " + songName(song);
+
+    const key = songKey(song);
+
+    if(!countedPlays.has(key)) {
+      countedPlays.add(key);
+      updateSongCount(song,"views",1);
+      sendCounter("view",song,1);
+    }
+
+  } catch(error) {
+    playButton.textContent = "▶";
+
+    statusBox.textContent =
+      "Não foi possível reproduzir. O Google Drive pode não fornecer este ficheiro diretamente ao leitor do site.";
+
+    console.error("Erro de reprodução:",error);
+  }
+}
+
+// ====================================
+// CONTROLOS DO PLAYER
+// ====================================
+
+playButton.onclick = async () => {
+  if(currentIndex === -1) {
+    if(songs.length) playSong(0);
+    return;
+  }
+
+  if(audio.paused) {
+    try {
+      await audio.play();
+    } catch(error) {
+      statusBox.textContent = "Erro ao iniciar a reprodução.";
+    }
+  } else {
+    audio.pause();
+  }
+};
+
+$("prev").onclick = () => {
+  if(currentIndex > 0) playSong(currentIndex - 1);
+};
+
+$("next").onclick = () => {
+  if(currentIndex < songs.length - 1) {
+    playSong(currentIndex + 1);
+  }
+};
+
+audio.onplay = () => {
+  playButton.textContent = "Ⅱ";
+};
+
+audio.onpause = () => {
+  playButton.textContent = "▶";
+};
+
+audio.onended = () => {
+  if(currentIndex < songs.length - 1) {
+    playSong(currentIndex + 1);
+  } else {
+    playButton.textContent = "▶";
+  }
+};
+
+audio.ontimeupdate = () => {
+  $("currentTime").textContent = formatTime(audio.currentTime);
+  $("duration").textContent = formatTime(audio.duration);
+
+  if(Number.isFinite(audio.duration) && audio.duration > 0) {
+    $("progress").value =
+      (audio.currentTime / audio.duration) * 100;
+  }
+};
+
+$("progress").oninput = event => {
+  if(Number.isFinite(audio.duration) && audio.duration > 0) {
+    audio.currentTime =
+      (Number(event.target.value) / 100) * audio.duration;
+  }
+};
+
+$("volume").oninput = event => {
+  audio.volume = Number(event.target.value);
+};
+
+audio.volume = 0.85;
+
+audio.onerror = () => {
+  playButton.textContent = "▶";
+  statusBox.textContent =
+    "Erro ao carregar áudio. Verifica o acesso ao ficheiro no Drive.";
+};
+
+// ====================================
+// PESQUISA
+// ====================================
+
+$("search").addEventListener("input",renderSongs);
+
+// ====================================
+// FILTROS
+// ====================================
+
+document.querySelectorAll(".filters button").forEach(button => {
+  button.onclick = () => {
+    document.querySelectorAll(".filters button")
+      .forEach(item => item.classList.remove("active"));
+
+    button.classList.add("active");
+    activeFilter = button.dataset.filter;
+
+    renderSongs();
+  };
+});
+
+// ====================================
+// CARREGAR MÚSICAS DA API
+// ====================================
+
+async function loadSongs() {
+  statusBox.textContent = "A carregar músicas...";
+  songList.innerHTML = "";
+
+  try {
+    const response = await fetch(API_URL,{
+      cache:"no-store"
+    });
+
+    if(!response.ok) {
+      throw new Error("Erro HTTP " + response.status);
+    }
+
+    const data = await response.json();
+
+    if(data.ok === false) {
+      throw new Error(data.error || "Erro na API");
+    }
+
+    const received = Array.isArray(data.musicas)
+      ? data.musicas
+      : Array.isArray(data.songs)
+        ? data.songs
+        : Array.isArray(data)
+          ? data
+          : null;
+
+    if(!received) {
+      throw new Error("Formato de dados inválido.");
+    }
+
+    songs = received
+      .filter(song => song && driveId(song))
+      .map(song => ({
+        ...song,
+        views:countValue(song.views),
+        likes:countValue(song.likes)
+      }));
+
+    renderSongs();
+
+    if(!songs.length) {
+      statusBox.textContent = "Nenhuma música disponível.";
+      return;
+    }
+
+    // ABRIR MÚSICA PARTILHADA
+    const params = new URLSearchParams(window.location.search);
+    const sharedId = params.get("song");
+
+    if(sharedId) {
+      const sharedIndex = songs.findIndex(
+        song => driveId(song) === sharedId
+      );
+
+      if(sharedIndex !== -1) {
+        currentIndex = sharedIndex;
+        const song = songs[sharedIndex];
+
+        $("currentName").textContent = songName(song);
+        $("currentArtist").textContent = songArtist(song);
+
+        $("playerCover").replaceChildren(
+          ...makeCover(song).childNodes
+        );
+
+        statusBox.textContent =
+          "Música selecionada. Carrega em reproduzir para ouvir.";
+      }
+    }
+
+  } catch(error) {
+    console.error("Erro na API:",error);
+
+    statusBox.textContent = "Falha ao carregar músicas.";
+
+    const message = document.createElement("div");
+    message.className = "empty";
+    message.textContent) +
  "\n\nDescobre no Novidades dos Beats! 🇲🇿";
 
  if(navigator.share){
