@@ -274,20 +274,37 @@ async function loadSongs(){
 // LIKES
 // ====================================
 
-function toggleLike(song) {
-  const key = songKey(song);
-  const alreadyLiked = likedSongs.includes(key);
+async function toggleLike(song) {
+  const id = musicId(song);
+  const likedIds = JSON.parse(
+    localStorage.getItem("djVinceLikedMusic") || "[]"
+  );
 
-  likedSongs = alreadyLiked
-    ? likedSongs.filter(item => item !== key)
-    : [...likedSongs,key];
+  // Impede um segundo like no mesmo navegador
+  if (likedIds.includes(id)) {
+    alert("Já gostaste desta música. Obrigado!");
+    return;
+  }
 
-  saveArray("djVinceLikedSongs",likedSongs);
+  likedIds.push(id);
+  localStorage.setItem(
+    "djVinceLikedMusic",
+    JSON.stringify(likedIds)
+  );
 
-  const amount = alreadyLiked ? -1 : 1;
-
-  updateSongCount(song,"likes",amount);
-  sendCounter("like",song,amount);
+  try {
+    await callCounter("register_music_like", song);
+    await refreshStats();
+    renderSongs();
+  } catch (error) {
+    // Permite tentar novamente se o registo falhar
+    const updated = likedIds.filter(item => item !== id);
+    localStorage.setItem(
+      "djVinceLikedMusic",
+      JSON.stringify(updated)
+    );
+    alert("Não foi possível registar o like. Tenta novamente.");
+  }
 }
 
 // ====================================
