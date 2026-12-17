@@ -861,3 +861,21 @@ async function loadSongs() {
       "Música partilhada selecionada. Carrega em reproduzir para ouvir.";
   }
   }
+
+        }
+
+} catch (error) {
+  console.error("Erro ao carregar músicas:", error);
+
+  statusBox.textContent =
+    "Não foi possível carregar as músicas.";
+
+  songList.innerHTML = "";
+
+  const message = document.createElement("div");
+  message.className = "empty";
+  message.textContent =
+    "Falha na ligação à API. Verifica a ligação e tenta novamente.";
+
+  songList.appendChild(message);
+                                 }
