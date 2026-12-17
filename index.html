@@ -76,6 +76,8 @@ header p {color:#c5d5ca;font-size:13px}
   font-size:20px;padding:5px;
 }
 .song .play,.song .fav,.download {color:var(--green)}
+.song .like {color:#ff6b87}
+.song .share {color:#64b5ff}
 .download {
   text-decoration:none;font-size:20px;padding:5px;
 }
@@ -216,6 +218,16 @@ try {
   favorites = Array.isArray(saved) ? saved : [];
 } catch(e) {
   favorites = [];
+}
+
+let likedSongs = [];
+try {
+  const savedLikes = JSON.parse(
+    localStorage.getItem("djVinceLikedSongs") || "[]"
+  );
+  likedSongs = Array.isArray(savedLikes) ? savedLikes.map(String) : [];
+} catch(e) {
+  likedSongs = [];
 }
 
 // =====================================
@@ -419,6 +431,67 @@ function toggleFavorite(song) {
   renderSongs();
 }
 
+function songKey(song) {
+  return driveId(song) || songName(song) + "|" + songArtist(song);
+}
+
+function toggleLike(song) {
+  const key = songKey(song);
+  if (likedSongs.includes(key)) {
+    likedSongs = likedSongs.filter(item => item !== key);
+  } else {
+    likedSongs.push(key);
+  }
+
+  try {
+    localStorage.setItem("djVinceLikedSongs", JSON.stringify(likedSongs));
+  } catch(e) {
+    console.warn("Não foi possível guardar o like neste dispositivo.");
+  }
+  renderSongs();
+}
+
+async function shareSong(song) {
+  const pageURL = new URL(window.location.href);
+  pageURL.search = "";
+  pageURL.hash = "";
+  pageURL.searchParams.set("song", driveId(song) || songKey(song));
+
+  const shareURL = pageURL.toString();
+  const shareText = "🎵 " + songName(song) + " - " + songArtist(song) +
+    "\\nOuve no Novidades dos Beats 🇲🇿";
+
+  if (navigator.share) {
+    try {
+      await navigator.share({
+        title: songName(song) + " - DJ Vince",
+        text: shareText,
+        url: shareURL
+      });
+      return;
+    } catch(error) {
+      if (error && error.name === "AbortError") return;
+    }
+  }
+
+  try {
+    if (navigator.clipboard && window.isSecureContext) {
+      await navigator.clipboard.writeText(shareURL);
+      alert("Link copiado! Já podes partilhar.");
+    } else {
+      window.open(
+        "https://wa.me/?text=" + encodeURIComponent(shareText + "\\n" + shareURL),
+        "_blank"
+      );
+    }
+  } catch(error) {
+    window.open(
+      "https://wa.me/?text=" + encodeURIComponent(shareText + "\\n" + shareURL),
+      "_blank"
+    );
+  }
+}
+
 // =====================================
 // MOSTRAR MÚSICAS
 // =====================================
@@ -488,9 +561,22 @@ function renderSongs() {
     fav.className = "fav";
 
     const isFav = favorites.includes(favoriteId(song));
-    fav.textContent = isFav ? "♥" : "♡";
+    fav.textContent = isFav ? "★" : "☆";
     fav.title = "Adicionar aos favoritos";
     fav.onclick = () => toggleFavorite(song);
+
+    const like = document.createElement("button");
+    like.className = "like";
+    like.textContent = likedSongs.includes(songKey(song)) ? "♥" : "♡";
+    like.title = likedSongs.includes(songKey(song))
+      ? "Retirar gosto" : "Gostar desta música";
+    like.onclick = () => toggleLike(song);
+
+    const share = document.createElement("button");
+    share.className = "share";
+    share.textContent = "↗";
+    share.title = "Partilhar música";
+    share.onclick = () => shareSong(song);
 
     const download = document.createElement("a");
     download.className = "download";
@@ -504,7 +590,9 @@ function renderSongs() {
       makeCover(song),
       info,
       play,
+      like,
       fav,
+      share,
       download
     );
 
@@ -555,30 +643,31 @@ async function playSong(index) {
   const url = songURL(song);
 
   if (!url) {
-    statusBox.textContent =
-      "Esta música não tem um link de áudio válido.";
+    statusBox.textContent = "Esta música não tem um endereço de áudio válido.";
     return;
   }
 
   currentIndex = index;
+  audio.pause();
+  audio.dataset.fallbackTried = "";
   audio.src = url;
   audio.load();
 
   $("currentName").textContent = songName(song);
   $("currentArtist").textContent = songArtist(song);
-
   updatePlayerCover(song);
 
   playButton.textContent = "⏳";
-  statusBox.textContent = "A abrir " + songName(song) + "...";
+  statusBox.textContent = "A preparar " + songName(song) + "...";
 
   try {
     await audio.play();
-  } catch(error) {
+    statusBox.textContent = "A reproduzir: " + songName(song);
+  } catch (error) {
     playButton.textContent = "▶";
     statusBox.textContent =
-      "Não foi possível reproduzir. Verifica se o ficheiro está público no Google Drive.";
-    console.error("Erro de reprodução:", error);
+      "O leitor não conseguiu abrir este áudio. Vou tentar outro endereço do Google Drive...";
+    console.warn("Falha na primeira tentativa:", error);
   }
 }
 
@@ -663,9 +752,28 @@ $("volume").oninput = event => {
 audio.volume = 0.85;
 
 audio.onerror = () => {
+  const song = songs[currentIndex];
+  const id = song ? driveId(song) : "";
+
+  if (id && audio.dataset.fallbackTried !== id) {
+    audio.dataset.fallbackTried = id;
+    const fallbackURL =
+      "https://drive.usercontent.google.com/download?id=" +
+      encodeURIComponent(id) + "&export=download&confirm=t";
+
+    audio.src = fallbackURL;
+    audio.load();
+    audio.play().catch(error => {
+      console.warn("Falha no endereço alternativo:", error);
+    });
+    statusBox.textContent =
+      "A tentar o endereço alternativo do Google Drive...";
+    return;
+  }
+
   playButton.textContent = "▶";
   statusBox.textContent =
-    "Erro ao carregar o áudio. Verifica o acesso ao Google Drive.";
+    "Não foi possível reproduzir. Confirma se o ficheiro está público e se é um áudio MP3 ou outro formato compatível.";
 };
 
 // =====================================
@@ -730,38 +838,6 @@ async function loadSongs() {
         "A API respondeu, mas não encontrou músicas com links válidos.";
     }
 
-  } catch(error) {
-    console.error("Erro na API:", error);
-
-    statusBox.textContent =
-      "Não foi possível carregar as músicas.";
-
-    songList.innerHTML = "";
-
-    const message = document.createElement("div");
-    message.className = "empty";
-    message.textContent =
-      "Falha na ligação à API. Verifica o Google Apps Script e tenta novamente.";
-
-    const retry = document.createElement("button");
-    retry.textContent = "↻ Tentar novamente";
-    retry.style.cssText =
-      "background:#1ed760;color:#071009;border:0;padding:12px 20px;border-radius:20px;margin-top:12px;font-weight:bold";
-
-    retry.onclick = loadSongs;
-
-    message.appendChild(document.createElement("br"));
-    message.appendChild(retry);
-    songList.appendChild(message);
-  }
-}
-
-// =====================================
-// INICIAR SITE
-// =====================================
-
-loadSongs();
-
-</script>
-</body>
-  </html>
+    const sharedId = new URLSearchParams(window.location.search).get("song");
+    if (sharedId) {
+      const sharedIndex = songs
