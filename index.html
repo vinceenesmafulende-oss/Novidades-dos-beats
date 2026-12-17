@@ -841,3 +841,23 @@ async function loadSongs() {
     const sharedId = new URLSearchParams(window.location.search).get("song");
     if (sharedId) {
       const sharedIndex = songs
+
+      if (sharedId) {
+  const sharedIndex = songs.findIndex(song =>
+    driveId(song) === sharedId || songKey(song) === sharedId
+  );
+
+  if (sharedIndex !== -1) {
+    currentIndex = sharedIndex;
+
+    const sharedSong = songs[sharedIndex];
+
+    $("currentName").textContent = songName(sharedSong);
+    $("currentArtist").textContent = songArtist(sharedSong);
+
+    updatePlayerCover(sharedSong);
+
+    statusBox.textContent =
+      "Música partilhada selecionada. Carrega em reproduzir para ouvir.";
+  }
+  }
