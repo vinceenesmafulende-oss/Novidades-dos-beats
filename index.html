@@ -797,6 +797,8 @@ document.querySelectorAll(".filters button")
 // =====================================
 
 async function loadSongs() {
+  
+async function loadSongs() {
   statusBox.textContent =
     "A carregar músicas automaticamente...";
 
@@ -825,41 +827,70 @@ async function loadSongs() {
     }
 
     songs = songs.filter(song =>
-      song && typeof song === "object" && songURL(song)
+      song &&
+      typeof song === "object" &&
+      songURL(song)
     );
 
     renderSongs();
 
     if (!songs.length) {
       statusBox.textContent =
-        "A API respondeu, mas não encontrou músicas com links válidos.";
+        "Não foram encontradas músicas válidas.";
+      return;
     }
 
-    const sharedId = new URLSearchParams(window.location.search).get("song");
+    const sharedId =
+      new URLSearchParams(window.location.search).get("song");
+
     if (sharedId) {
-      const sharedIndex = songs
+      const sharedIndex = songs.findIndex(song =>
+        driveId(song) === sharedId ||
+        songKey(song) === sharedId ||
+        String(song.id || "") === sharedId
+      );
 
-      if (sharedId) {
-  const sharedIndex = songs.findIndex(song =>
-    driveId(song) === sharedId || songKey(song) === sharedId
-  );
+      if (sharedIndex !== -1) {
+        currentIndex = sharedIndex;
 
-  if (sharedIndex !== -1) {
-    currentIndex = sharedIndex;
+        const sharedSong = songs[sharedIndex];
 
-    const sharedSong = songs[sharedIndex];
+        $("currentName").textContent =
+          songName(sharedSong);
 
-    $("currentName").textContent = songName(sharedSong);
-    $("currentArtist").textContent = songArtist(sharedSong);
+        $("currentArtist").textContent =
+          songArtist(sharedSong);
 
-    updatePlayerCover(sharedSong);
+        updatePlayerCover(sharedSong);
+
+        statusBox.textContent =
+          "Música partilhada selecionada. Carrega em reproduzir para ouvir.";
+      }
+    }
+
+  } catch (error) {
+    console.error("Erro ao carregar músicas:", error);
 
     statusBox.textContent =
-      "Música partilhada selecionada. Carrega em reproduzir para ouvir.";
-  }
-  }
+      "Não foi possível carregar as músicas.";
 
-        }
+    songList.innerHTML = "";
+
+    const message = document.createElement("div");
+    message.className = "empty";
+    message.textContent =
+      "Falha na ligação à API. Verifica a ligação e tenta novamente.";
+
+    songList.appendChild(message);
+  }
+}
+
+loadSongs();
+
+  }
+}
+
+        
 
 } catch (error) {
   console.error("Erro ao carregar músicas:", error);
