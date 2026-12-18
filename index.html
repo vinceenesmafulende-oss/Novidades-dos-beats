@@ -837,8 +837,6 @@ async function loadSongs() {
       new URLSearchParams(window.location.search).get("song");
 
     
-    const sharedId =
-      new URLSearchParams(window.location.search).get("song");
 
     if (sharedId) {
       const sharedIndex = songs.findIndex(song =>
