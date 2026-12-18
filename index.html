@@ -836,4 +836,46 @@ async function loadSongs() {
     const sharedId =
       new URLSearchParams(window.location.search).get("song");
 
-    if (shared
+    
+    const sharedId =
+      new URLSearchParams(window.location.search).get("song");
+
+    if (sharedId) {
+      const sharedIndex = songs.findIndex(song =>
+        driveId(song) === sharedId ||
+        songKey(song) === sharedId ||
+        String(song.id || "") === sharedId
+      );
+
+      if (sharedIndex !== -1) {
+        currentIndex = sharedIndex;
+        const sharedSong = songs[sharedIndex];
+
+        $("currentName").textContent = songName(sharedSong);
+        $("currentArtist").textContent = songArtist(sharedSong);
+        updatePlayerCover(sharedSong);
+
+        statusBox.textContent =
+          "Música partilhada selecionada. Carrega em reproduzir para ouvir.";
+      }
+    }
+
+  } catch (error) {
+    console.error("Erro ao carregar músicas:", error);
+
+    statusBox.textContent =
+      "Não foi possível carregar as músicas.";
+
+    songList.innerHTML = "";
+
+    const message = document.createElement("div");
+    message.className = "empty";
+    message.textContent =
+      "Falha na ligação à API. Verifica a ligação e tenta novamente.";
+
+    songList.appendChild(message);
+  }
+}
+
+loadSongs();
+  
